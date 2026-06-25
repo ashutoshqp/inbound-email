@@ -1,0 +1,25 @@
+{
+    "scripts": {
+        "start": "node server.js",
+        "send-test": "node scripts/send-test-email.js",
+        "test": "jest",
+        "test:watch": "jest --watch",
+        "test:coverage": "jest --coverage"
+    },
+    "dependencies": {
+        "@aws-sdk/client-s3": "^3.x.x",
+        "@aws-sdk/lib-storage": "^3.x.x",
+        "aws-sdk": "^2.x",
+        "axios": "^1.7.7",
+        "better-queue": "^3.8.12",
+        "dotenv": "^16.4.5",
+        "mailparser": "^3.7.1",
+        "smtp-server": "^3.13.5",
+        "winston": "^3.x.x",
+        "winston-daily-rotate-file": "^4.x.x"
+    },
+    "devDependencies": {
+        "jest": "^29.7.0",
+        "nodemailer": "^6.9.7"
+    }
+}
