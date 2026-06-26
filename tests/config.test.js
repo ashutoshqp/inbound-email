@@ -8,6 +8,8 @@ describe('Configuration', () => {
     const config = require('../config');
 
     expect(config.WEBHOOK_URL).toBe('https://test.webhook.com');
+    expect(config.WEBHOOK_API_KEY).toBe('test-api-key');
+    expect(config.WEBHOOK_ORG_ID).toBe('test-org-id');
     expect(config.PORT).toBe('2525');
     expect(config.MAX_FILE_SIZE).toBe('5242880');
     expect(config.BUCKET_NAME).toBe('test-bucket');
@@ -60,5 +62,16 @@ describe('Configuration', () => {
     expect(config.SMTP_AUTH_ENABLED).toBe(true);
     expect(config.SMTP_USER).toBe('mailuser');
     expect(config.SMTP_PASS).toBe('secret');
+  });
+
+  it('should parse webhook header settings from environment', () => {
+    process.env.WEBHOOK_API_KEY = 'prod-api-key';
+    process.env.WEBHOOK_ORG_ID = 'org-123';
+
+    jest.resetModules();
+    const config = require('../config');
+
+    expect(config.WEBHOOK_API_KEY).toBe('prod-api-key');
+    expect(config.WEBHOOK_ORG_ID).toBe('org-123');
   });
 });

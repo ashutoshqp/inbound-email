@@ -6,6 +6,8 @@ dotenv.config();
 module.exports = {
   WEBHOOK_URL: process.env.WEBHOOK_URL || 'https://enkhprqr4n2t.x.pipedream.net/',
   WEBHOOK_RULES: process.env.WEBHOOK_RULES,
+  WEBHOOK_API_KEY: process.env.WEBHOOK_API_KEY || null,
+  WEBHOOK_ORG_ID: process.env.WEBHOOK_ORG_ID || null,
   PORT: process.env.PORT || 25,
   MAX_FILE_SIZE: process.env.MAX_FILE_SIZE || 5 * 1024 * 1024,
   BUCKET_NAME: process.env.S3_BUCKET_NAME,

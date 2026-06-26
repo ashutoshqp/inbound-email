@@ -1,6 +1,7 @@
 const net = require('net');
 const nodemailer = require('nodemailer');
 const { validateAuthConfig } = require('../services/smtpAuth');
+const { validateWebhookConfig } = require('../services/webhookHeaders');
 
 describe('SMTP Server Integration', () => {
   let server;
@@ -171,5 +172,13 @@ describe('SMTP Server Integration', () => {
       SMTP_USER: null,
       SMTP_PASS: null
     })).toThrow('SMTP_AUTH_ENABLED requires SMTP_USER and SMTP_PASS');
+  });
+
+  it('should require webhook headers when webhook is configured', () => {
+    expect(() => validateWebhookConfig({
+      WEBHOOK_URL: 'https://test.webhook.com',
+      WEBHOOK_API_KEY: null,
+      WEBHOOK_ORG_ID: null
+    })).toThrow('WEBHOOK_API_KEY and WEBHOOK_ORG_ID are required');
   });
 });
