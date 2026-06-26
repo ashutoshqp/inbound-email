@@ -7,8 +7,8 @@ describe('Webhook Service', () => {
   const expectedHeaders = {
     'Content-Type': 'application/json',
     'User-Agent': 'inbound-email-service/1.0',
-    'X-API-Key': 'test-api-key',
-    'X-Org-Id': 'test-org-id'
+    'Authorization': 'APIKEY test-api-key',
+    'ORG-ID': 'test-org-id'
   };
 
   beforeEach(() => {

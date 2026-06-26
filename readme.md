@@ -44,8 +44,8 @@ A simple, efficient script that provides an SMTP server to receive emails, parse
    | Variable              | Description                                                     | Required | Default     |
    | --------------------- | --------------------------------------------------------------- | -------- | ----------- |
    | `WEBHOOK_URL`         | The URL where parsed emails will be sent (if not using rules)   | Yes*     | `null`      |
-   | `WEBHOOK_API_KEY`     | API key sent as `X-API-Key` header on webhook requests          | Yes*     | `null`      |
-   | `WEBHOOK_ORG_ID`      | Organization ID sent as `X-Org-Id` header on webhook requests   | Yes*     | `null`      |
+   | `GOLAIN_API_KEY`      | API key sent as `Authorization: APIKEY <key>` on webhook requests | Yes*     | `null`      |
+   | `GOLAIN_ORG_ID`       | Organization ID sent as `ORG-ID` header on webhook requests     | Yes*     | `null`      |
    | `WEBHOOK_RULES`       | JSON configuration for multiple webhook routing (see below)     | No       | `null`      |
    | `PORT`                | The port for the SMTP server to listen on                       | No       | `25`        |
    | `SMTP_SECURE`         | Set to 'true' for TLS support (requires key/cert setup)         | No       | `false`     |
@@ -86,7 +86,7 @@ A simple, efficient script that provides an SMTP server to receive emails, parse
    | `TLS_KEY_PATH`        | Path to the TLS private key file (if `SMTP_SECURE=true`)        | If secure| `null`      |
    | `TLS_CERT_PATH`       | Path to the TLS certificate file (if `SMTP_SECURE=true`)        | If secure| `null`      |
 
-   *Note: Either `WEBHOOK_URL` or `WEBHOOK_RULES` must be configured. `WEBHOOK_API_KEY` and `WEBHOOK_ORG_ID` are required when webhooks are configured. S3 credentials are required if `MAX_FILE_SIZE` > 0.*
+   *Note: Either `WEBHOOK_URL` or `WEBHOOK_RULES` must be configured. `GOLAIN_API_KEY` and `GOLAIN_ORG_ID` are required when webhooks are configured. S3 credentials are required if `MAX_FILE_SIZE` > 0.*
 
 ## Usage
 

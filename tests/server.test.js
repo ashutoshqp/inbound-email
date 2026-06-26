@@ -177,8 +177,8 @@ describe('SMTP Server Integration', () => {
   it('should require webhook headers when webhook is configured', () => {
     expect(() => validateWebhookConfig({
       WEBHOOK_URL: 'https://test.webhook.com',
-      WEBHOOK_API_KEY: null,
-      WEBHOOK_ORG_ID: null
-    })).toThrow('WEBHOOK_API_KEY and WEBHOOK_ORG_ID are required');
+      GOLAIN_API_KEY: null,
+      GOLAIN_ORG_ID: null
+    })).toThrow('GOLAIN_API_KEY and GOLAIN_ORG_ID are required');
   });
 });
