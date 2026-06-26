@@ -1,6 +1,7 @@
 const axios = require('axios');
 const config = require('../config');
 const WebhookRouter = require('./webhookRouter');
+const { buildWebhookHeaders } = require('./webhookHeaders');
 const winston = require('winston');
 
 const logger = winston.createLogger({
@@ -39,12 +40,9 @@ async function sendToWebhook(data) {
           priority: match.priority,
           webhook: match.webhook
         }
-      }, { 
+      }, {
         timeout: 5000,
-        headers: {
-          'Content-Type': 'application/json',
-          'User-Agent': 'inbound-email-service/1.0'
-        }
+        headers: buildWebhookHeaders(config)
       });
 
       results.push({
@@ -94,12 +92,9 @@ async function sendToWebhook(data) {
 
 // Legacy function for backward compatibility
 function sendToSingleWebhook(data, webhookUrl = config.WEBHOOK_URL) {
-  return axios.post(webhookUrl, data, { 
+  return axios.post(webhookUrl, data, {
     timeout: 5000,
-    headers: {
-      'Content-Type': 'application/json',
-      'User-Agent': 'inbound-email-service/1.0'
-    }
+    headers: buildWebhookHeaders(config)
   });
 }
 

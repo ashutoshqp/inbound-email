@@ -4,6 +4,13 @@ const axios = require('axios');
 jest.mock('axios');
 
 describe('Webhook Service', () => {
+  const expectedHeaders = {
+    'Content-Type': 'application/json',
+    'User-Agent': 'inbound-email-service/1.0',
+    'Authorization': 'APIKEY test-api-key',
+    'ORG-ID': 'test-org-id'
+  };
+
   beforeEach(() => {
     jest.clearAllMocks();
   });
@@ -23,8 +30,18 @@ describe('Webhook Service', () => {
 
     expect(axios.post).toHaveBeenCalledWith(
       'https://test.webhook.com',
-      testData,
-      { timeout: 5000 }
+      {
+        ...testData,
+        _webhookMeta: {
+          ruleName: 'default',
+          priority: 9999,
+          webhook: 'https://test.webhook.com'
+        }
+      },
+      {
+        timeout: 5000,
+        headers: expectedHeaders
+      }
     );
   });
 
@@ -35,11 +52,14 @@ describe('Webhook Service', () => {
 
     const testData = { subject: 'Test' };
 
-    await expect(sendToWebhook(testData)).rejects.toThrow('timeout');
+    await expect(sendToWebhook(testData)).rejects.toThrow('All 1 webhook(s) failed');
     expect(axios.post).toHaveBeenCalledWith(
       'https://test.webhook.com',
-      testData,
-      { timeout: 5000 }
+      expect.objectContaining({ subject: 'Test' }),
+      {
+        timeout: 5000,
+        headers: expectedHeaders
+      }
     );
   });
 
@@ -53,7 +73,7 @@ describe('Webhook Service', () => {
 
     const testData = { subject: 'Test' };
 
-    await expect(sendToWebhook(testData)).rejects.toThrow('Request failed');
+    await expect(sendToWebhook(testData)).rejects.toThrow('All 1 webhook(s) failed');
   });
 
   it('should handle network errors', async () => {
@@ -63,7 +83,7 @@ describe('Webhook Service', () => {
 
     const testData = { subject: 'Test' };
 
-    await expect(sendToWebhook(testData)).rejects.toThrow('Network Error');
+    await expect(sendToWebhook(testData)).rejects.toThrow('All 1 webhook(s) failed');
   });
 
   it('should send large payloads', async () => {
@@ -83,8 +103,18 @@ describe('Webhook Service', () => {
 
     expect(axios.post).toHaveBeenCalledWith(
       'https://test.webhook.com',
-      largeData,
-      { timeout: 5000 }
+      {
+        ...largeData,
+        _webhookMeta: {
+          ruleName: 'default',
+          priority: 9999,
+          webhook: 'https://test.webhook.com'
+        }
+      },
+      {
+        timeout: 5000,
+        headers: expectedHeaders
+      }
     );
   });
 });

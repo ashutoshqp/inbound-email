@@ -4,6 +4,8 @@ require('aws-sdk/lib/maintenance_mode_message').suppress = true;
 // Set test environment
 process.env.NODE_ENV = 'test';
 process.env.WEBHOOK_URL = 'https://test.webhook.com';
+process.env.GOLAIN_API_KEY = 'test-api-key';
+process.env.GOLAIN_ORG_ID = 'test-org-id';
 process.env.PORT = '2525';
 process.env.MAX_FILE_SIZE = '5242880';
 process.env.S3_BUCKET_NAME = 'test-bucket';

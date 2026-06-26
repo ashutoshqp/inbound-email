@@ -3,6 +3,7 @@ const config = require('./config');
 const { parseEmail } = require('./services/emailParser');
 const { sendToWebhook } = require('./services/webhookService');
 const { validateAuthConfig, createOnAuthHandler } = require('./services/smtpAuth');
+const { validateWebhookConfig } = require('./services/webhookHeaders');
 require('aws-sdk/lib/maintenance_mode_message').suppress = true;
 const Queue = require('better-queue');
 const winston = require('winston');
@@ -35,6 +36,7 @@ function validateConfig() {
   }
 
   validateAuthConfig(config);
+  validateWebhookConfig(config);
 }
 
 try {
