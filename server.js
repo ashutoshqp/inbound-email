@@ -1,3 +1,4 @@
+const fs = require('fs');
 const SMTPServer = require('smtp-server').SMTPServer;
 const config = require('./config');
 const { parseEmail } = require('./services/emailParser');
@@ -96,9 +97,19 @@ function buildSmtpServerOptions() {
     secure: config.SMTP_SECURE
   };
 
+  if (config.TLS_KEY_PATH && config.TLS_CERT_PATH) {
+    options.key = fs.readFileSync(config.TLS_KEY_PATH);
+    options.cert = fs.readFileSync(config.TLS_CERT_PATH);
+  }
+
   if (config.SMTP_AUTH_ENABLED) {
     options.authOptional = false;
     options.onAuth = createOnAuthHandler(config, logger);
+
+    if (config.SMTP_ALLOW_INSECURE_AUTH && !config.SMTP_SECURE) {
+      options.allowInsecureAuth = true;
+      options.disabledCommands = ['STARTTLS'];
+    }
   } else {
     options.disabledCommands = ['AUTH'];
   }
@@ -114,7 +125,8 @@ server.listen(config.PORT, '0.0.0.0', err => {
     process.exit(1);
   }
   logger.info(`SMTP server listening on port ${config.PORT} on all interfaces`, {
-    smtpAuthEnabled: config.SMTP_AUTH_ENABLED
+    smtpAuthEnabled: config.SMTP_AUTH_ENABLED,
+    smtpAllowInsecureAuth: config.SMTP_ALLOW_INSECURE_AUTH
   });
 });
 

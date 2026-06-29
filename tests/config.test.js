@@ -53,6 +53,7 @@ describe('Configuration', () => {
 
   it('should parse SMTP auth settings from environment', () => {
     process.env.SMTP_AUTH_ENABLED = 'true';
+    process.env.SMTP_ALLOW_INSECURE_AUTH = 'true';
     process.env.SMTP_USER = 'mailuser';
     process.env.SMTP_PASS = 'secret';
 
@@ -60,6 +61,7 @@ describe('Configuration', () => {
     const config = require('../config');
 
     expect(config.SMTP_AUTH_ENABLED).toBe(true);
+    expect(config.SMTP_ALLOW_INSECURE_AUTH).toBe(true);
     expect(config.SMTP_USER).toBe('mailuser');
     expect(config.SMTP_PASS).toBe('secret');
   });

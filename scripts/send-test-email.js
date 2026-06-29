@@ -4,7 +4,7 @@ const nodemailer = require('nodemailer');
 const authEnabled = process.env.SMTP_AUTH_ENABLED === 'true';
 
 const transporter = nodemailer.createTransport({
-  host: '127.0.0.1',
+  host: '94.77.200.180',
   port: Number(process.env.PORT) || 2525,
   secure: false,
   tls: { rejectUnauthorized: false },
@@ -17,8 +17,8 @@ const transporter = nodemailer.createTransport({
 });
 
 const mail = {
-  from: 'sender@example.com',
-  to: 'recipient@example.com',
+  from: 'ashutosh@quoppo.com',
+  to: 'platform@golain.io',
   subject: 'Test inbound-email',
   text: 'Hello from a test email!',
   html: '<p>Hello from a <strong>test email</strong>!</p>'
